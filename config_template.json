@@ -1,0 +1,76 @@
+{
+    "google_sheets": {
+        "service_account_file": "service_account.json",
+        "spreadsheet_id": "your_google_sheets_id_here"
+    },
+    "trading": {
+        "stocks": ["RELIANCE.NS", "TCS.NS", "HDFCBANK.NS", "INFY.NS", "HINDUNILVR.NS"],
+        "rsi_period": 14,
+        "sma_short": 20,
+        "sma_long": 50,
+        "rsi_oversold": 30,
+        "rsi_overbought": 70,
+        "lookback_days": 365
+    },
+    "ml": {
+        "enabled": true,
+        "models": ["LSTM", "GRU"],
+        "sequence_length": 60,
+        "prediction_horizon": 1,
+        "train_test_split": 0.8,
+        "validation_split": 0.2,
+        "epochs": 50,
+        "batch_size": 32,
+        "learning_rate": 0.001,
+        "dropout_rate": 0.2,
+        "lstm_units": 50,
+        "gru_units": 50,
+        "features": ["Close", "SMA_20", "SMA_50", "RSI", "Volume", "Returns"],
+        "model_save_path": "models/",
+        "scaler_save_path": "scalers/"
+    },
+    "signals": {
+        "mode": "hybrid",
+        "rule_weight": 0.4,
+        "ml_weight": 0.6,
+        "ml_threshold": 0.6,
+        "confidence_threshold": 0.7
+    },
+    "dashboard": {
+        "enabled": true,
+        "port": 8501,
+        "title": "NIFTY 50 ML Trading Dashboard"
+    },
+    "notifications": {
+        "enabled": true,
+        "telegram": {
+            "enabled": true,
+            "bot_token": "${TELEGRAM_BOT_TOKEN}",
+            "chat_id": "${TELEGRAM_CHAT_ID}",
+            "rate_limit": 30
+        },
+        "whatsapp": {
+            "enabled": false,
+            "method": "business_api",
+            "access_token": "${WHATSAPP_ACCESS_TOKEN}",
+            "phone_number_id": "${WHATSAPP_PHONE_ID}",
+            "recipient": "${WHATSAPP_RECIPIENT}"
+        },
+        "preferences": {
+            "signal_types": ["BUY", "SELL"],
+            "min_confidence": 0.7,
+            "stocks": ["ALL"],
+            "quiet_hours": {
+                "enabled": true,
+                "start": "22:00",
+                "end": "08:00"
+            }
+        },
+        "delivery": {
+            "max_retries": 3,
+            "retry_delay": 5,
+            "queue_size": 100,
+            "batch_size": 5
+        }
+    }
+}
